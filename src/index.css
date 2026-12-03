@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Bebas Neue", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-tvh-red: #DC3B3E;
+  --color-tvh-deep: #B82E31;
+  --color-tvh-surface: #181818;
+  --color-tvh-muted: #9A968F;
+  --color-tvh-ink: #EAE6DF;
+}
+
+:root {
+  color-scheme: dark;
+  --tvh-bg: #121212;
+  --tvh-bg-alt: #161616;
+  --tvh-surface: #181818;
+  --tvh-red: #DC3B3E;
+  --tvh-deep-red: #B82E31;
+  --tvh-glow: rgba(220, 59, 62, 0.32);
+  --tvh-ink: #EAE6DF;
+  --tvh-muted: #9A968F;
+}
+
+html {
+  background-color: #121212;
+  color: #EAE6DF;
+  font-family: "Inter", system-ui, sans-serif;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #121212;
+  color: #EAE6DF;
+  overflow-x: hidden;
+}
+
+/* Outlined Editorial Display Text */
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #EAE6DF;
+}
+
+@media (min-width: 768px) {
+  .text-outline-ink {
+    -webkit-text-stroke: 2px #EAE6DF;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #DC3B3E;
+}
+
+/* Subtle Cinematic Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.45s steps(2) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-1%, 1%, 0); }
+  50% { transform: translate3d(1%, -1%, 0); }
+  75% { transform: translate3d(-1%, -1%, 0); }
+  100% { transform: translate3d(1%, 1%, 0); }
+}
+
+/* Infinite Horizontal B-Roll Marquee */
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 52s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-left-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 44s linear infinite;
+  will-change: transform;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right,
+.marquee-row:hover .marquee-track-left-slow {
+  animation-play-state: paused;
+}
+
+/* Motion Card Keyframes (Row 3) */
+@keyframes playhead-sweep {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes orbit-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes scan-vertical {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+.animate-playhead {
+  animation: playhead-sweep 3.2s linear infinite;
+}
+
+.animate-orbit {
+  animation: orbit-spin 8s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-scan {
+  animation: scan-vertical 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .animate-playhead,
+  .animate-orbit,
+  .animate-pulse-ring,
+  .animate-scan,
+  .marquee-track-left,
+  .marquee-track-right,
+  .marquee-track-left-slow {
+    animation: none !important;
+  }
+}

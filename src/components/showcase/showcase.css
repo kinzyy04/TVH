@@ -1,0 +1,73 @@
+/* Scoped styles for the Netflix-style Work Showcase slider */
+#work {
+  --tvh-gutter: 1.25rem; /* px-5 */
+  --tvh-max: 80rem;      /* max-w-7xl */
+}
+
+@media (min-width: 640px) {
+  #work {
+    --tvh-gutter: 2rem;  /* sm:px-8 */
+  }
+}
+
+.tvh-showcase-container {
+  max-width: var(--tvh-max);
+  margin-inline: auto;
+  padding-inline: var(--tvh-gutter);
+}
+
+.tvh-showcase-scroller {
+  --tvh-offset: max(
+    var(--tvh-gutter),
+    calc((100% - var(--tvh-max)) / 2 + var(--tvh-gutter))
+  );
+  padding-inline-start: var(--tvh-offset);
+  padding-inline-end: var(--tvh-gutter);
+  scroll-padding-inline-start: var(--tvh-offset);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tvh-showcase-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.tvh-showcase-snap-item {
+  scroll-snap-align: start;
+}
+
+/* Slideshow Modal: fixed, content-independent gallery frame */
+.tvh-modal-dialog {
+  width: 94vw;
+  height: min(80dvh, 640px);
+}
+
+@media (min-width: 640px) {
+  .tvh-modal-dialog {
+    width: min(1100px, 92vw);
+    height: min(82dvh, 760px);
+  }
+}
+
+.tvh-modal-thumbnails {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tvh-modal-thumbnails::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-height: 499.98px) {
+  .tvh-modal-dialog {
+    height: 96dvh;
+  }
+
+  .tvh-modal-thumbnails {
+    display: none;
+  }
+}
+
