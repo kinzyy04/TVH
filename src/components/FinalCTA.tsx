@@ -40,19 +40,24 @@ export function FinalCTA() {
           _replyto: email.trim(),
           _subject: `New Project Inquiry: ${name.trim()} — ${service}`,
           _template: 'table',
+          _captcha: false,
           'Interested In': service,
           'Project Brief': details.trim() || 'No additional brief provided.',
         }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === 'false')) {
+      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
         throw new Error(data?.message || 'Failed to send inquiry.');
       }
 
       setSubmitted(true);
-    } catch {
-      setError('Could not send automatically right now. Please try again or send via your email app.');
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not send automatically right now. Please try again or send via your email app.';
+      setError(message);
     } finally {
       setSubmitting(false);
     }
