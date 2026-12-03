@@ -1,0 +1,44 @@
+[debug] [2026-12-03T08:30:25.376Z] ----------------------------------------------------------------------
+[debug] [2026-12-03T08:30:25.378Z] Command:       /Users/krinjal_agrawal/.nvm/versions/node/v24.15.0/bin/node /Users/krinjal_agrawal/.nvm/versions/node/v24.15.0/bin/firebase hosting:sites:create thevisualhouse --project thevisualhouse-3e55c
+[debug] [2026-12-03T08:30:25.378Z] CLI Version:   15.38.0
+[debug] [2026-12-03T08:30:25.378Z] Platform:      darwin
+[debug] [2026-12-03T08:30:25.378Z] Node Version:  v24.15.0
+[debug] [2026-12-03T08:30:25.378Z] Detected Agent: unknown
+[debug] [2026-12-03T08:30:25.378Z] Time:          Thu Dec 03 2026 14:00:25 GMT+0530 (India Standard Time)
+[debug] [2026-12-03T08:30:25.378Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-03T08:30:25.507Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-03T08:30:25.507Z] > authorizing via signed-in user (krinjalagrawal2007@gmail.com)
+[debug] [2026-12-03T08:30:25.507Z] [iam] checking project thevisualhouse-3e55c for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-03T08:30:25.516Z] Checked if tokens are valid: true, expires at: 1796289215887
+[debug] [2026-12-03T08:30:25.516Z] Checked if tokens are valid: true, expires at: 1796289215887
+[debug] [2026-12-03T08:30:25.516Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c:testIamPermissions [none]
+[debug] [2026-12-03T08:30:25.516Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c:testIamPermissions  x-goog-user-project=thevisualhouse-3e55c
+[debug] [2026-12-03T08:30:25.517Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-03T08:30:27.153Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c:testIamPermissions 200
+[debug] [2026-12-03T08:30:27.153Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-03T08:30:27.154Z] Checked if tokens are valid: true, expires at: 1796289215887
+[debug] [2026-12-03T08:30:27.154Z] Checked if tokens are valid: true, expires at: 1796289215887
+[debug] [2026-12-03T08:30:27.154Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c [none]
+[debug] [2026-12-03T08:30:27.488Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c 200
+[debug] [2026-12-03T08:30:27.489Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/thevisualhouse-3e55c {"projectNumber":"684231373152","projectId":"thevisualhouse-3e55c","lifecycleState":"ACTIVE","name":"Thevisualhouse","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-12-03T08:10:47.258Z"}
+[debug] [2026-12-03T08:30:27.489Z] Checked if tokens are valid: true, expires at: 1796289215887
+[debug] [2026-12-03T08:30:27.489Z] Checked if tokens are valid: true, expires at: 1796289215887
+[debug] [2026-12-03T08:30:27.490Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/684231373152/sites siteId=thevisualhouse&validateOnly=true
+[debug] [2026-12-03T08:30:27.490Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/684231373152/sites {"appId":""}
+[debug] [2026-12-03T08:30:29.172Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/684231373152/sites 409
+[debug] [2026-12-03T08:30:29.172Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/684231373152/sites {"error":{"code":409,"message":"Site `projects/684231373152/sites/thevisualhouse` already exists.","status":"ALREADY_EXISTS"}}
+[warn] ⚠  Request to https://firebasehosting.googleapis.com/v1beta1/projects/684231373152/sites?siteId=thevisualhouse&validateOnly=true had HTTP Error: 409, Site `projects/684231373152/sites/thevisualhouse` already exists. 
+[debug] [2026-12-03T08:32:01.019Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (/Users/krinjal_agrawal/.nvm/versions/node/v24.15.0/lib/node_modules/firebase-tools/node_modules/@inquirer/core/dist/commonjs/lib/create-prompt.js:101:37)
+    at Interface.emit (node:events:509:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1327:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:284:20)
+    at ReadStream.emit (node:events:521:24)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+[error] 
+[error] Error: An unexpected error has occurred.

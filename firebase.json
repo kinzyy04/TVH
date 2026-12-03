@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "thevisualhouse",
     "public": "dist",
     "ignore": [
       "firebase.json",
