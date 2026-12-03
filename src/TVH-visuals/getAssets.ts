@@ -174,9 +174,9 @@ export const STUDIOS: StudioConfig[] = STUDIO_DEFINITIONS.map((studio) => {
 
   if (
     studio.id === 'management-studio' &&
-    !sortedFolders.some((folder) => normalizeCategoryKey(folder) === 'many-more')
+    !sortedFolders.some((folder) => normalizeCategoryKey(folder) === 'brainstorming-ideas')
   ) {
-    sortedFolders.push('many-more');
+    sortedFolders.push('brainstorming-ideas');
   }
 
   const categories: CategoryConfig[] = sortedFolders.map((folder, index) => {
