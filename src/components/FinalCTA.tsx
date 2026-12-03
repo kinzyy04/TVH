@@ -28,7 +28,7 @@ export function FinalCTA() {
     setError(null);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${siteConfig.cta.email}`, {
+      const response = await fetch('https://formsubmit.co/ajax/c45f76f5c11e5926cfb64f71d6e9d3d0', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
