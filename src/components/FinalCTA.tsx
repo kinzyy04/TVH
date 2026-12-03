@@ -28,26 +28,26 @@ export function FinalCTA() {
     setError(null);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/c45f76f5c11e5926cfb64f71d6e9d3d0', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: '047c9a77-946e-4ceb-a4cf-7afab962287a',
+          subject: `New Project Inquiry: ${name.trim()} — ${service}`,
+          from_name: 'The Visual House Website',
+          replyto: email.trim(),
           name: name.trim(),
           email: email.trim(),
-          _replyto: email.trim(),
-          _subject: `New Project Inquiry: ${name.trim()} — ${service}`,
-          _template: 'table',
-          _captcha: false,
           'Interested In': service,
           'Project Brief': details.trim() || 'No additional brief provided.',
         }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && (data.success === 'false' || data.success === false))) {
+      if (!response.ok || !data?.success) {
         throw new Error(data?.message || 'Failed to send inquiry.');
       }
 
