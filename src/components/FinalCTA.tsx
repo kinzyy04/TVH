@@ -8,21 +8,21 @@ export function FinalCTA() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [service, setService] = useState<string>(siteConfig.cta.services[0]);
   const [details, setDetails] = useState('');
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(`Project Inquiry from ${name.trim()} — ${service}`);
     const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\nInterested In: ${service}\n\nProject Brief:\n${details.trim() || 'No additional brief provided.'}`
+      `Name: ${name.trim()}\nContact Number: ${phone.trim()}\nInterested In: ${service}\n\nProject Brief:\n${details.trim() || 'No additional brief provided.'}`
     );
     return `mailto:${siteConfig.cta.email}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || submitting) return;
+    if (!name.trim() || !phone.trim() || submitting) return;
 
     setSubmitting(true);
     setError(null);
@@ -38,9 +38,8 @@ export function FinalCTA() {
           access_key: '047c9a77-946e-4ceb-a4cf-7afab962287a',
           subject: `New Project Inquiry: ${name.trim()} — ${service}`,
           from_name: 'The Visual House Website',
-          replyto: email.trim(),
           name: name.trim(),
-          email: email.trim(),
+          'Contact Number': phone.trim(),
           'Interested In': service,
           'Project Brief': details.trim() || 'No additional brief provided.',
         }),
@@ -146,7 +145,7 @@ export function FinalCTA() {
                   onClick={() => {
                     setSubmitted(false);
                     setName('');
-                    setEmail('');
+                    setPhone('');
                     setDetails('');
                   }}
                   className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#DC3B3E] hover:underline"
@@ -172,16 +171,16 @@ export function FinalCTA() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="tvh-email" className="block text-[11px] uppercase tracking-[0.18em] text-[#9A968F] mb-1.5">
-                      Email
+                    <label htmlFor="tvh-phone" className="block text-[11px] uppercase tracking-[0.18em] text-[#9A968F] mb-1.5">
+                      Contact Number
                     </label>
                     <input
-                      id="tvh-email"
-                      type="email"
+                      id="tvh-phone"
+                      type="tel"
                       required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alex@brand.com"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98765 43210"
                       className="w-full rounded-sm border border-white/15 bg-[#121212] px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[#DC3B3E] focus:outline-none"
                     />
                   </div>
