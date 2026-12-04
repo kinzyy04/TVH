@@ -62,7 +62,7 @@ export const siteConfig = {
   work: {
     label: 'SELECTED WORK',
     headline: 'CRAFTED TO STOP THE SCROLL.',
-    subline: 'A rolling reel of UI systems, brand identity, graphic design, and motion.',
+    subline: 'A rolling reel of brand identity, graphic design, motion, and web development.',
     row1: [
       { id: 'ui-1', title: 'Apex Analytics UI', category: 'SaaS Dashboard', variant: 'dashboard' },
       { id: 'ui-2', title: 'Vortex Pay Mobile', category: 'Fintech App', variant: 'mobile-fintech' },
@@ -149,6 +149,7 @@ export const siteConfig = {
       'The Static Visual',
       'The Motion Visual',
       'Management',
+      'Website Development',
     ],
   },
 

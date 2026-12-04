@@ -1,4 +1,4 @@
-export type StudioId = 'static-studio' | 'motion-studio' | 'management-studio';
+export type StudioId = 'static-studio' | 'motion-studio' | 'management-studio' | 'web-studio';
 
 export interface StudioDefinition {
   id: StudioId;
@@ -8,7 +8,7 @@ export interface StudioDefinition {
 }
 
 // Top-level studio folders under `<project root>/visual-assets/` mapped to
-// their display names and taglines in row order (Static, Motion, Management).
+// their display names and taglines in row order (Static, Motion, Management, Web).
 export const STUDIO_DEFINITIONS: StudioDefinition[] = [
   {
     id: 'static-studio',
@@ -28,6 +28,12 @@ export const STUDIO_DEFINITIONS: StudioDefinition[] = [
     tagline: 'Content strategy, social media operations and campaign execution.',
     folder: 'creative-management',
   },
+  {
+    id: 'web-studio',
+    title: 'Web Studio',
+    tagline: 'Custom websites, e-commerce platforms and high-converting digital experiences.',
+    folder: 'website-development',
+  },
 ];
 
 // Optional folder-name -> display-title overrides so you can customize any
@@ -39,4 +45,6 @@ export const TITLE_OVERRIDES: Record<string, string> = {
   'content-calendar': 'Content Calendar',
   'social-media-management': 'Social Media Management',
   'many-more': 'Many More',
+  '1': 'Tohfa — Gifting E-Commerce',
+  '2': 'Kesign Studio — Agency Web',
 };

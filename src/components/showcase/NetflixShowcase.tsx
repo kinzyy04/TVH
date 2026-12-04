@@ -52,7 +52,7 @@ export function NetflixShowcase() {
         </motion.div>
       </div>
 
-      {/* 3 Studio Genre Rows */}
+      {/* Studio Genre Rows */}
       <div className="flex flex-col gap-10 sm:gap-12">
         {STUDIOS.map((studio) => (
           <GenreRow
