@@ -16,6 +16,7 @@ interface GenreRowProps {
 
 export function GenreRow({ studio, onSelectCategory }: GenreRowProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const hasUserInteractedRef = useRef(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
@@ -31,8 +32,20 @@ export function GenreRow({ studio, onSelectCategory }: GenreRowProps) {
     const el = scrollerRef.current;
     if (!el) return;
 
+    const resetToStart = () => {
+      if (!hasUserInteractedRef.current && el.scrollLeft !== 0) {
+        el.scrollLeft = 0;
+      }
+      updateScrollButtons();
+    };
+
+    const markUserInteracted = () => {
+      hasUserInteractedRef.current = true;
+    };
+
     el.scrollLeft = 0;
     updateScrollButtons();
+    const rafId = requestAnimationFrame(resetToStart);
 
     let lastWidth = window.innerWidth;
     const handleResize = () => {
@@ -40,24 +53,52 @@ export function GenreRow({ studio, onSelectCategory }: GenreRowProps) {
         lastWidth = window.innerWidth;
         el.scrollLeft = 0;
       }
+      resetToStart();
+    };
+
+    const handlePageShow = () => {
+      hasUserInteractedRef.current = false;
+      el.scrollLeft = 0;
       updateScrollButtons();
     };
 
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          resetToStart();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(el);
+
+    const resizeObserver = new ResizeObserver(resetToStart);
+    resizeObserver.observe(el);
+
+    el.addEventListener('touchstart', markUserInteracted, { passive: true });
+    el.addEventListener('pointerdown', markUserInteracted, { passive: true });
+    el.addEventListener('wheel', markUserInteracted, { passive: true });
     el.addEventListener('scroll', updateScrollButtons, { passive: true });
     window.addEventListener('resize', handleResize);
-    const observer = new ResizeObserver(updateScrollButtons);
-    observer.observe(el);
+    window.addEventListener('pageshow', handlePageShow);
 
     return () => {
+      cancelAnimationFrame(rafId);
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      el.removeEventListener('touchstart', markUserInteracted);
+      el.removeEventListener('pointerdown', markUserInteracted);
+      el.removeEventListener('wheel', markUserInteracted);
       el.removeEventListener('scroll', updateScrollButtons);
       window.removeEventListener('resize', handleResize);
-      observer.disconnect();
+      window.removeEventListener('pageshow', handlePageShow);
     };
   }, [updateScrollButtons]);
 
   const scrollByViewport = (direction: 'left' | 'right') => {
     const el = scrollerRef.current;
     if (!el) return;
+    hasUserInteractedRef.current = true;
     const distance = Math.max(el.clientWidth * 0.8, 280);
     el.scrollBy({
       left: direction === 'left' ? -distance : distance,
@@ -128,6 +169,7 @@ export function GenreRow({ studio, onSelectCategory }: GenreRowProps) {
 
         <div
           ref={scrollerRef}
+          dir="ltr"
           className="tvh-showcase-scroller flex gap-4 sm:gap-5 overflow-x-auto py-4"
         >
           {studio.categories.map((category) => (
