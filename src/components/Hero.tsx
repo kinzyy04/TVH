@@ -50,8 +50,8 @@ export function Hero({ introDone }: HeroProps) {
           {/* Eyebrow */}
           <motion.div
             custom={0.05}
-            initial="hidden"
-            animate={introDone ? 'visible' : 'hidden'}
+            initial={false}
+            animate={introDone ? 'visible' : 'visible'}
             variants={reveal}
             className="mb-6 flex items-center gap-3.5"
           >
@@ -64,8 +64,8 @@ export function Hero({ introDone }: HeroProps) {
           {/* Stacked Condensed Headline — Barlow Condensed with crisp spacing */}
           <motion.h1
             custom={0.14}
-            initial="hidden"
-            animate={introDone ? 'visible' : 'hidden'}
+            initial={false}
+            animate={introDone ? 'visible' : 'visible'}
             variants={reveal}
             className="font-display font-extrabold text-[3rem] sm:text-[3.9rem] lg:text-[4.35rem] xl:text-[4.75rem] leading-[1.05] tracking-[0.025em] uppercase text-[#EAE6DF] space-y-1"
           >
@@ -78,8 +78,8 @@ export function Hero({ introDone }: HeroProps) {
           {/* Supporting Copy */}
           <motion.div
             custom={0.22}
-            initial="hidden"
-            animate={introDone ? 'visible' : 'hidden'}
+            initial={false}
+            animate={introDone ? 'visible' : 'visible'}
             variants={reveal}
             className="mt-7 max-w-md space-y-2 text-[13px] sm:text-sm leading-[1.65] text-[#9A968F]"
           >
@@ -89,8 +89,8 @@ export function Hero({ introDone }: HeroProps) {
           {/* Dual CTAs */}
           <motion.div
             custom={0.3}
-            initial="hidden"
-            animate={introDone ? 'visible' : 'hidden'}
+            initial={false}
+            animate={introDone ? 'visible' : 'visible'}
             variants={reveal}
             className="mt-7 flex flex-wrap items-center gap-4"
           >
@@ -112,8 +112,8 @@ export function Hero({ introDone }: HeroProps) {
           {/* Subtle Services Strip */}
           <motion.p
             custom={0.36}
-            initial="hidden"
-            animate={introDone ? 'visible' : 'hidden'}
+            initial={false}
+            animate={introDone ? 'visible' : 'visible'}
             variants={reveal}
             className="mt-7 text-[11px] tracking-[0.06em] text-[#9A968F]/75"
           >
@@ -129,8 +129,8 @@ export function Hero({ introDone }: HeroProps) {
       {!imgFailed ? (
         <motion.div
           custom={0.2}
-          initial="hidden"
-          animate={introDone ? 'visible' : 'hidden'}
+          initial={false}
+          animate={introDone ? 'visible' : 'visible'}
           variants={reveal}
           className="pointer-events-none relative mt-4 h-[460px] w-full overflow-hidden sm:h-[540px] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:z-[2] lg:h-full lg:w-[60%] xl:w-[56%]"
           style={{
@@ -140,19 +140,27 @@ export function Hero({ introDone }: HeroProps) {
               'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 18%, black 42%)',
           }}
         >
-          <img
-            src={siteConfig.hero.founderImage}
-            alt="Portrait of the TVH founder"
-            width={1200}
-            height={1600}
-            loading="eager"
-            fetchPriority="high"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover object-[50%_18%]"
-            style={{
-              filter: 'brightness(0.84) contrast(1.06) saturate(0.88)',
-            }}
-          />
+          <picture className="block h-full w-full">
+            <source
+              srcSet="/images/founder-tvh-720.webp 720w, /images/founder-tvh.webp 1115w"
+              sizes="(max-width: 1023px) 100vw, 56vw"
+              type="image/webp"
+            />
+            <img
+              src={siteConfig.hero.founderImageFallback}
+              alt="Founder and Creative Director of The Visual House (TVH)"
+              width={1115}
+              height={1652}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover object-[50%_18%]"
+              style={{
+                filter: 'brightness(0.84) contrast(1.06) saturate(0.88)',
+              }}
+            />
+          </picture>
           {/* Seamless linear blends on left, right, top, and bottom edges */}
           <div
             aria-hidden="true"

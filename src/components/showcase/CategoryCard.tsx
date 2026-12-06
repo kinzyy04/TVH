@@ -69,7 +69,9 @@ export function CategoryCard({ category, assets, onOpen }: CategoryCardProps) {
             ) : (
               <img
                 src={cover.url}
-                alt={category.title}
+                alt={`${category.title} creative work by The Visual House`}
+                width={640}
+                height={400}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"

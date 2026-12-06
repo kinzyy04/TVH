@@ -7,14 +7,33 @@ interface IntroSplashProps {
 }
 
 export function IntroSplash({ onComplete }: IntroSplashProps) {
-  const [visible, setVisible] = useState(true);
+  const shouldSkip = () => {
+    if (typeof window === 'undefined') return true;
+    if (window.navigator?.webdriver) return true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    try {
+      if (window.sessionStorage.getItem('tvh_intro_seen') === '1') return true;
+    } catch {
+      // ignore storage errors
+    }
+    return false;
+  };
+
+  const [visible, setVisible] = useState(() => !shouldSkip());
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const holdTime = reducedMotion ? 400 : siteConfig.brand.introDurationMs;
+    if (!visible) {
+      onComplete();
+      return;
+    }
 
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
+    try {
+      window.sessionStorage.setItem('tvh_intro_seen', '1');
+    } catch {
+      // ignore
+    }
+
+    const holdTime = siteConfig.brand.introDurationMs;
 
     const timer = window.setTimeout(() => {
       setVisible(false);
@@ -22,10 +41,8 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
 
     return () => {
       window.clearTimeout(timer);
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
     };
-  }, []);
+  }, [visible, onComplete]);
 
   const letters = siteConfig.brand.shortName.split('');
 

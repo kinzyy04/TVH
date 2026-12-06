@@ -1,21 +1,40 @@
 import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { CustomCursor } from './components/CustomCursor';
 import { IntroSplash } from './components/IntroSplash';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { NetflixShowcase } from './components/showcase/NetflixShowcase';
-import { StatsSection } from './components/StatsSection';
-import { WhyChooseTVH } from './components/WhyChooseTVH';
-import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { ServicesIndexPage } from './pages/ServicesIndexPage';
+import { PillarPage } from './pages/PillarPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { BlogIndexPage } from './pages/BlogIndexPage';
+import { BlogPostPage } from './pages/BlogPostPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-export function App() {
-  const [introDone, setIntroDone] = useState(false);
+export function App({ isServer = false }: { isServer?: boolean }) {
+  const [introDone, setIntroDone] = useState(isServer);
+  const { pathname, hash } = useLocation();
+
+  // Scroll to top or hash on route change
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   useEffect(() => {
-    if (!introDone) return;
+    if (!introDone || typeof window === 'undefined') return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
@@ -33,7 +52,6 @@ export function App() {
     }
     rafId = requestAnimationFrame(raf);
 
-    // Smooth anchor navigation with Lenis
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -63,29 +81,45 @@ export function App() {
         <div aria-hidden="true" className="film-grain" />
 
         {/* Custom Cinematic Cursor */}
-        <CustomCursor />
+        {!isServer && <CustomCursor />}
 
-        {/* 1. Intro Splash Curtain */}
-        <IntroSplash onComplete={() => setIntroDone(true)} />
+        {/* 1. Intro Splash Curtain (home only, non-blocking for bots/SSR) */}
+        {!isServer && pathname === '/' && (
+          <IntroSplash onComplete={() => setIntroDone(true)} />
+        )}
 
         {/* Sticky Navbar */}
         <Navbar />
 
         <main>
-          {/* 2. Hero Split Panel */}
-          <Hero introDone={introDone} />
+          <Routes>
+            <Route path="/" element={<HomePage introDone={introDone} />} />
+            <Route path="/services" element={<ServicesIndexPage />} />
+            <Route path="/services/" element={<ServicesIndexPage />} />
+            <Route path="/services/static-visual" element={<PillarPage pillarId="static-visual" />} />
+            <Route path="/services/static-visual/" element={<PillarPage pillarId="static-visual" />} />
+            <Route path="/services/motion-studio" element={<PillarPage pillarId="motion-studio" />} />
+            <Route path="/services/motion-studio/" element={<PillarPage pillarId="motion-studio" />} />
+            <Route path="/services/creative-management" element={<PillarPage pillarId="creative-management" />} />
+            <Route path="/services/creative-management/" element={<PillarPage pillarId="creative-management" />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/services/:slug/" element={<ServiceDetailPage />} />
 
-          {/* 3. Work Showcase: Horizontal Rolling B-Roll Strips */}
-          <NetflixShowcase />
+            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/portfolio/" element={<PortfolioPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about/" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact/" element={<ContactPage />} />
 
-          {/* 4. TVH in Numbers */}
-          <StatsSection />
+            <Route path="/blog" element={<BlogIndexPage />} />
+            <Route path="/blog/" element={<BlogIndexPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/blog/:slug/" element={<BlogPostPage />} />
 
-          {/* 5. Why Choose TVH */}
-          <WhyChooseTVH />
-
-          {/* 6. Final CTA */}
-          <FinalCTA />
+            <Route path="/404.html" element={<NotFoundPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
         </main>
 
         {/* Footer */}

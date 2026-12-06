@@ -2,14 +2,19 @@ import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { trackEvent } from '../seo/seoConfig';
 
-export function FinalCTA() {
+interface FinalCTAProps {
+  defaultService?: string;
+}
+
+export function FinalCTA({ defaultService }: FinalCTAProps = {}) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [service, setService] = useState<string>(siteConfig.cta.services[0]);
+  const [service, setService] = useState<string>(defaultService || siteConfig.cta.services[0]);
   const [details, setDetails] = useState('');
 
   const buildMailtoHref = () => {
@@ -50,6 +55,10 @@ export function FinalCTA() {
         throw new Error(data?.message || 'Failed to send inquiry.');
       }
 
+      trackEvent('generate_lead', {
+        service_category: service,
+        method: 'web3forms',
+      });
       setSubmitted(true);
     } catch (err) {
       const message =
@@ -105,6 +114,7 @@ export function FinalCTA() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${siteConfig.cta.email}`}
+              onClick={() => trackEvent('contact_channel_click', { channel: 'email', location: 'cta' })}
               className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-[#141414] px-4 py-2.5 text-xs font-medium text-white transition-all hover:border-[#DC3B3E] hover:text-[#DC3B3E]"
             >
               <Mail className="h-4 w-4 text-[#DC3B3E]" />
@@ -114,6 +124,7 @@ export function FinalCTA() {
               href={siteConfig.cta.whatsappUrl}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackEvent('contact_channel_click', { channel: 'whatsapp', location: 'cta' })}
               className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-[#141414] px-4 py-2.5 text-xs font-medium text-white transition-all hover:border-[#DC3B3E] hover:text-[#DC3B3E]"
             >
               <MessageCircle className="h-4 w-4 text-[#DC3B3E]" />

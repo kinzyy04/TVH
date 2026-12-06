@@ -30,17 +30,19 @@ export const siteConfig = {
     fullName: 'TVH, the Visual House',
     tagline: 'A One-Stop Destination for All Your Creative Needs.',
     subline: 'Video editing. Graphic design. Motion. Web. Branding. Under one roof.',
-    introDurationMs: 2600,
+    introDurationMs: 650,
   },
 
   nav: {
     links: [
-      { label: 'Work', href: '#work' },
-      { label: 'Why TVH', href: '#why-tvh' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Services', href: '/services/' },
+      { label: 'Portfolio', href: '/portfolio/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'About', href: '/about/' },
+      { label: 'Contact', href: '/contact/' },
     ],
     ctaLabel: 'Start a Project',
-    ctaHref: '#contact',
+    ctaHref: '/contact/',
   },
 
   hero: {
@@ -51,11 +53,8 @@ export const siteConfig = {
       'Video editing. Graphic design. Motion. Web. Branding. Under one roof.',
     primaryCta: 'Start a Project',
     secondaryCta: 'See Our Work',
-    /**
-     * Swap in your founder photo by placing `founder.jpg` inside `/public/images/founder.jpg`
-     * or changing this path. Until the file exists, a clean "PHOTO HERE" frame is shown.
-     */
-    founderImage: '/images/founder%20img.jpg',
+    founderImage: '/images/founder-tvh.webp',
+    founderImageFallback: '/images/founder-tvh.jpg',
     founderCaption: 'FOUNDER & CREATIVE DIRECTOR',
   },
 

@@ -7,6 +7,7 @@ import {
   type MediaAsset,
   type StudioConfig,
 } from '../../TVH-visuals/getAssets';
+import { trackEvent } from '../../seo/seoConfig';
 import { GenreRow } from './GenreRow';
 import { SlideshowModal, type ActiveSlideshow } from './SlideshowModal';
 import './showcase.css';
@@ -20,6 +21,10 @@ export function NetflixShowcase() {
     assets: MediaAsset[],
     triggerEl: HTMLElement
   ) => {
+    trackEvent('portfolio_open', {
+      studio: studio.title,
+      category: category.title,
+    });
     setActiveSlideshow({ studio, category, assets, triggerEl });
   };
 
