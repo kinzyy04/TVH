@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://thevisualhouse.web.app';
 export const BRAND_NAME = 'The Visual House';
 export const BRAND_SHORT = 'TVH';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-tvh.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-tvh.jpg?v=2`;
 
 export const CONTACT_EMAIL = 'thevisualhouse11@gmail.com';
 export const WHATSAPP_URL = 'https://wa.me/917851073458';
