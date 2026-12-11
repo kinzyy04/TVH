@@ -52,29 +52,6 @@ export interface PillarPageData {
 
 export const PILLARS: PillarPageData[] = [
   {
-    id: 'static-visual',
-    path: '/services/static-visual/',
-    name: 'Static Visual',
-    seoTitle: 'Static Visual Services | Graphic Design & Brand Creatives — TVH',
-    metaDescription:
-      'Static Visual services by The Visual House (TVH): graphic design, social media post design, brand creatives, logo identity, AI product visuals, and printables in India.',
-    primaryKeyword: 'graphic design and brand creatives',
-    h1: 'STATIC VISUAL: GRAPHIC DESIGN & BRAND CREATIVES.',
-    subheadline:
-      'Scroll-stopping social media creatives, cohesive brand identities, campaign visuals, and print-ready designs built under one roof.',
-    overview:
-      'Your static visuals are often the first impression a customer has of your brand—whether on an Instagram feed, a festival campaign banner, a restaurant menu, or product packaging. TVH’s Static Visual division brings graphic design, social media post design, logo and visual identity, AI image generation, and printable designs together so your brand looks consistent everywhere.',
-    highlights: [
-      'Graphic design and social media post design tailored to your brand palette',
-      'Logo and visual identity systems built for digital and print clarity',
-      'Campaign creatives, promotional banners, and advertising visuals',
-      'AI image generation and product visuals refined for commercial use',
-      'Print-ready layouts including menus, standees, brochures, and packaging',
-    ],
-    serviceSlugs: ['graphic-design', 'social-media-design'],
-    ctaLabel: 'Discuss Your Design Project',
-  },
-  {
     id: 'motion-studio',
     path: '/services/motion-studio/',
     name: 'Motion Studio',
@@ -103,6 +80,29 @@ export const PILLARS: PillarPageData[] = [
       'ai-video-ads',
     ],
     ctaLabel: 'Start a Video Project',
+  },
+  {
+    id: 'static-visual',
+    path: '/services/static-visual/',
+    name: 'Static Visual',
+    seoTitle: 'Static Visual Services | Graphic Design & Brand Creatives — TVH',
+    metaDescription:
+      'Static Visual services by The Visual House (TVH): graphic design, social media post design, brand creatives, logo identity, AI product visuals, and printables in India.',
+    primaryKeyword: 'graphic design and brand creatives',
+    h1: 'STATIC VISUAL: GRAPHIC DESIGN & BRAND CREATIVES.',
+    subheadline:
+      'Scroll-stopping social media creatives, cohesive brand identities, campaign visuals, and print-ready designs built under one roof.',
+    overview:
+      'Your static visuals are often the first impression a customer has of your brand—whether on an Instagram feed, a festival campaign banner, a restaurant menu, or product packaging. TVH’s Static Visual division brings graphic design, social media post design, logo and visual identity, AI image generation, and printable designs together so your brand looks consistent everywhere.',
+    highlights: [
+      'Graphic design and social media post design tailored to your brand palette',
+      'Logo and visual identity systems built for digital and print clarity',
+      'Campaign creatives, promotional banners, and advertising visuals',
+      'AI image generation and product visuals refined for commercial use',
+      'Print-ready layouts including menus, standees, brochures, and packaging',
+    ],
+    serviceSlugs: ['graphic-design', 'social-media-design'],
+    ctaLabel: 'Discuss Your Design Project',
   },
   {
     id: 'creative-management',

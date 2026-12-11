@@ -112,20 +112,30 @@ function formatCategoryTitle(folderName: string): string {
     .join(' ');
 }
 
-function sortCategoryFolders(folders: string[]): string[] {
+function sortCategoryFolders(folders: string[], categoryOrder: string[] = []): string[] {
+  const orderMap = new Map(categoryOrder.map((key, idx) => [normalizeCategoryKey(key), idx]));
+  const prioritized: string[] = [];
   const regular: string[] = [];
   const manyMore: string[] = [];
 
   for (const folder of folders) {
-    if (normalizeCategoryKey(folder) === 'many-more') {
+    const normalized = normalizeCategoryKey(folder);
+    if (normalized === 'many-more') {
       manyMore.push(folder);
+    } else if (orderMap.has(normalized)) {
+      prioritized.push(folder);
     } else {
       regular.push(folder);
     }
   }
 
+  prioritized.sort(
+    (a, b) =>
+      (orderMap.get(normalizeCategoryKey(a)) ?? 0) -
+      (orderMap.get(normalizeCategoryKey(b)) ?? 0)
+  );
   regular.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  return [...regular, ...manyMore];
+  return [...prioritized, ...regular, ...manyMore];
 }
 
 const grouped = new Map<string, RawEntry[]>();
@@ -170,7 +180,7 @@ for (const [key, entries] of grouped.entries()) {
 
 export const STUDIOS: StudioConfig[] = STUDIO_DEFINITIONS.map((studio) => {
   const discoveredFolders = VISUAL_FOLDERS[studio.folder] ?? [];
-  const sortedFolders = sortCategoryFolders(discoveredFolders);
+  const sortedFolders = sortCategoryFolders(discoveredFolders, studio.categoryOrder);
 
   if (
     studio.id === 'management-studio' &&

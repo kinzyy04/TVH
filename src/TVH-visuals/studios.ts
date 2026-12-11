@@ -5,22 +5,24 @@ export interface StudioDefinition {
   title: string;
   tagline: string;
   folder: string;
+  categoryOrder?: string[];
 }
 
 // Top-level studio folders under `<project root>/visual-assets/` mapped to
-// their display names and taglines in row order (Static, Motion, Management, Web).
+// their display names and taglines in row order (Motion, Static, Management, Web).
 export const STUDIO_DEFINITIONS: StudioDefinition[] = [
-  {
-    id: 'static-studio',
-    title: 'Static Studio',
-    tagline: 'Design, branding, product visuals and print creatives.',
-    folder: 'static-visuals',
-  },
   {
     id: 'motion-studio',
     title: 'Motion Studio',
     tagline: 'Animation, video production and motion graphics.',
     folder: 'motion-studio',
+    categoryOrder: ['voice-over-content'],
+  },
+  {
+    id: 'static-studio',
+    title: 'Static Studio',
+    tagline: 'Design, branding, product visuals and print creatives.',
+    folder: 'static-visuals',
   },
   {
     id: 'management-studio',

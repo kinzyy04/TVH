@@ -145,8 +145,8 @@ export const siteConfig = {
     email: 'thevisualhouse11@gmail.com',
     whatsappUrl: 'https://wa.me/917851073458',
     services: [
-      'The Static Visual',
       'The Motion Visual',
+      'The Static Visual',
       'Management',
       'Website Development',
     ],

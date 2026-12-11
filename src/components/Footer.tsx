@@ -53,13 +53,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/services/static-visual/" className="hover:text-white transition-colors">
-                  Static Visual Studio
+                <Link to="/services/motion-studio/" className="hover:text-white transition-colors">
+                  Motion Studio
                 </Link>
               </li>
               <li>
-                <Link to="/services/motion-studio/" className="hover:text-white transition-colors">
-                  Motion Studio
+                <Link to="/services/static-visual/" className="hover:text-white transition-colors">
+                  Static Visual Studio
                 </Link>
               </li>
               <li>
